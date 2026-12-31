@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail リダイレクトURL戻し",
+  "version": "1.1.1",
+  "description": "Gmailの本文に混ざった https://www.google.com/url?q=... を元のURLに置き換える（作成・下書き画面と受信表示）。ツールバーのボタンで今開いている画面も変換できる",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://mail.google.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "このGmailのリダイレクトURLを元に戻す" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
